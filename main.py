@@ -1,4 +1,6 @@
 import os
+IN = os.environ.get('MAKEFUN_INPUT_DIR') or '/input'
+OUT = os.environ.get('MAKEFUN_OUTPUT_DIR') or '/output'
 def solve(pz):
     rows=[0]*9; cols=[0]*9; boxes=[0]*9; empt=[]
     for i,c in enumerate(pz):
@@ -30,10 +32,11 @@ def solve(pz):
         return False
     bt()
 def main():
-    d='/input'; fid=os.listdir(d)[0]
-    data=open(os.path.join(d,fid)).read().split()
+    fid=os.listdir(IN)[0]
+    data=open(os.path.join(IN,fid)).read().split()
     t=int(data[0]); out=[]
     for k in range(1,t+1):
         pz=list(data[k]); solve(pz); out.append(''.join(pz))
-    open('/output/'+fid.rsplit('.',1)[0]+'.out','w').write('\n'.join(out)+'\n')
+    name=fid.rsplit('.',1)[0]+'.out'
+    open(os.path.join(OUT,name),'w').write('\n'.join(out)+'\n')
 main()
