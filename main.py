@@ -35,5 +35,5 @@ def main():
     t=int(data[0]); out=[]
     for k in range(1,t+1):
         pz=list(data[k]); solve(pz); out.append(''.join(pz))
-    open('/output/'+fid,'w').write('\n'.join(out)+'\n')
+    open('/output/'+fid.rsplit('.',1)[0]+'.out','w').write('\n'.join(out)+'\n')
 main()
